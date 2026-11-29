@@ -1757,5 +1757,41 @@ function loop(now){
 xp();
 show(device?"home":"device");
 requestAnimationFrame(loop);
+$("start").onclick=()=>{
+ if(read("Unlocked","no")==="yes"){
+  room("town");
+ }else{
+  index=0;
+  show("story");
+  dialogue();
+ }
+};
+  try {
+ completed = JSON.parse(
+  localStorage.getItem("explorerWorld03Games") || "[]"
+ );
+ xp();
+} catch(error) {
+ console.error("Save loading error:", error);
+}
+  $("resetWorld").onclick = () => {
+ if (!confirm("Restart the entire world?")) return;
 
+ completed = [];
+ quest = 0;
+ name = "";
+ index = 0;
+ avatar = {...defaults};
+
+ save("Games", "[]");
+ save("Quest", "0");
+ save("Name", "");
+ save("Avatar", JSON.stringify(avatar));
+ save("Unlocked", "no");
+ save("HouseKey", "no");
+
+ $("resume").hidden = true;
+ xp();
+ show("home");
+};
 })();
