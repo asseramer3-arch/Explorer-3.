@@ -1,1 +1,228 @@
 
+<header>
+  <div class="brand">
+    EXPLORER<span>.</span>
+    <small>WORLD 03 — ULTIMATE</small>
+  </div>
+
+  <div class="xp-panel">
+    <span id="level">LEVEL 76</span>
+    <span id="xp">0 XP</span>
+    <div class="progress">
+      <div id="progressFill"></div>
+    </div>
+    <small id="progressText">0 / 25 completed</small>
+  </div>
+
+  <button id="inventoryButton">🎒</button>
+  <button id="fullscreen">⛶</button>
+  <button id="settings">⚙</button>
+</header>
+
+<main>
+
+<section id="device">
+  <small>WELCOME TO WORLD 03</small>
+  <h1>CHOOSE YOUR DEVICE.</h1>
+  <div class="devices">
+    <button data-device="Computer">💻 Computer</button>
+    <button data-device="Mobile">📱 Mobile</button>
+    <button data-device="Tablet">Tablet</button>
+    <button data-device="Console">🎮 Console</button>
+    <button data-device="VR">🥽 VR</button>
+    <button data-device="Other">Other</button>
+  </div>
+</section>
+
+<section id="home" hidden>
+  <small>THE FINAL ADVENTURE</small>
+  <h1>EXPLORER<span>.</span></h1>
+  <h2>THE GOLDEN WORLD</h2>
+  <p>One world. Twenty-five challenges. One final mystery.</p>
+  <button id="start">BEGIN ADVENTURE</button>
+  <button id="resume" hidden>CONTINUE JOURNEY</button>
+  <small>ULTIMATE EDITION — WORLD 03</small>
+</section>
+
+<section id="story" hidden>
+  <div class="dialogue">
+    <img id="portrait" alt="Character">
+    <article>
+      <small>STORY MODE</small>
+      <h2 id="speaker"></h2>
+      <p id="words"></p>
+      <input id="nickname" placeholder="Your nickname" maxlength="24" hidden>
+      <button id="next">NEXT ▶</button>
+    </article>
+  </div>
+</section>
+
+<section id="gate" hidden>
+  <div class="panel">
+    <div class="gold-symbol">✦</div>
+    <h1>GOLDEN ENTRANCE</h1>
+    <p>Only true explorers may enter.</p>
+    <input id="key" placeholder="Paste your golden key">
+    <button id="unlock">UNLOCK WORLD 03</button>
+    <p id="gateStatus"></p>
+  </div>
+</section>
+
+<section id="customizer" hidden>
+  <small>CHARACTER CREATOR</small>
+  <h1>YOUR STYLE.</h1>
+
+  <div class="custom-layout">
+    <div class="preview">
+      <canvas id="preview" width="260" height="300"></canvas>
+      <h2 id="avatarName"></h2>
+    </div>
+
+    <div class="options">
+      <label>Skin color</label>
+      <input type="color" id="skin">
+
+      <label>Hair color</label>
+      <input type="color" id="hair">
+
+      <label>Hair style</label>
+      <select id="hairStyle">
+        <option>Classic</option>
+        <option>Spiky</option>
+        <option>Long</option>
+        <option>Short</option>
+      </select>
+
+      <label>Outfit</label>
+      <select id="outfit">
+        <option>T-Shirt</option>
+        <option>Hoodie</option>
+        <option>Jacket</option>
+      </select>
+
+      <label>Shirt color</label>
+      <input type="color" id="shirt">
+
+      <label>Pants color</label>
+      <input type="color" id="pants">
+
+      <label>Shoes</label>
+      <input type="color" id="shoes">
+
+      <label>Accessory</label>
+      <select id="accessory">
+        <option>None</option>
+        <option>Glasses</option>
+        <option>Headphones</option>
+        <option>Cap</option>
+        <option>Crown</option>
+      </select>
+
+      <button id="randomize">🎲 RANDOMIZE</button>
+      <button id="saveAvatar">SAVE OUTFIT ✓</button>
+    </div>
+  </div>
+</section>
+
+<section id="world" hidden>
+  <h2 id="location"></h2>
+  <div id="questBanner" hidden></div>
+
+  <div class="world-frame">
+    <canvas id="map" width="960" height="540"></canvas>
+  </div>
+
+  <p id="hint"></p>
+  <small id="controlHint"></small>
+
+  <div class="actions">
+    <button id="exit">RETURN TO TOWN</button>
+    <button id="openMap" hidden>📜 QUEST MAP</button>
+  </div>
+</section>
+
+<section id="traveler" hidden>
+  <small>THE LOST TRAVELER</small>
+  <canvas id="kaiPortrait" width="220" height="220"></canvas>
+  <h2>KAI</h2>
+  <p id="kaiWords"></p>
+  <button id="kaiNext">NEXT ▶</button>
+</section>
+
+<section id="questMap" hidden>
+  <div class="parchment">
+    <h2>THE LOST SHARD</h2>
+    <p>Follow the ancient map.</p>
+  </div>
+  <button id="closeMap">CLOSE MAP</button>
+</section>
+
+<section id="inventory" hidden>
+  <small>YOUR COLLECTION</small>
+  <h1>INVENTORY.</h1>
+  <div id="inventoryItems"></div>
+  <button id="closeInventory">BACK</button>
+</section>
+
+<section id="game" hidden>
+  <small id="number"></small>
+  <h2 id="title"></h2>
+  <p id="instructions"></p>
+  <div id="arena"></div>
+  <p id="status"></p>
+
+  <div class="actions">
+    <button id="restart">↻ RESTART</button>
+    <button id="leave">RETURN TO MUSEUM</button>
+  </div>
+</section>
+
+<section id="boss" hidden>
+  <small>GAME 100 — FINAL CHALLENGE</small>
+  <h2>THE GOLDEN PARADOX</h2>
+
+  <div class="battleHud">
+    <div>
+      <span id="playerHP">PLAYER 100 HP</span>
+      <div class="health">
+        <div id="playerHealth"></div>
+      </div>
+    </div>
+
+    <div>
+      <span id="bossHP">BOSS 1000 HP</span>
+      <div class="health">
+        <div id="bossHealth"></div>
+      </div>
+    </div>
+  </div>
+
+  <p id="phase">PHASE 1 — AWAKENING</p>
+  <canvas id="battle" width="960" height="540"></canvas>
+
+  <div class="energy">
+    <div id="energyFill"></div>
+  </div>
+
+  <p id="battleStatus"></p>
+  <small id="battleHint">WASD — MOVE | SPACE — ENERGY</small>
+
+  <div class="actions">
+    <button id="retryBoss">RETRY BOSS</button>
+    <button id="leaveBoss">RETURN TO MUSEUM</button>
+  </div>
+</section>
+
+</main>
+
+<div id="touchControls" hidden>
+  <div id="joystick">
+    <div id="knob"></div>
+  </div>
+  <button id="actionButton">E</button>
+</div>
+
+<footer>
+  EXPLORER. — THE ULTIMATE EDITION
+</footer>
+<button id="resetWorld">↻ Restart World 03</button>
